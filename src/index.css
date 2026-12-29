@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF9F6;
+  --color-parchment: #F3F0EA;
+  --color-sand: #E5E0D8;
+  --color-forest: #1B3022;
+  --color-forest-deep: #132319;
+  --color-charcoal: #1C1C1C;
+  --color-muted: #5A564E;
+  --color-clay: #9A6B4C;
+  --color-clay-dark: #7F5539;
+
+  --font-display: "Amiri", "Georgia", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-ivory: #FAF9F6;
+  --bg-parchment: #F3F0EA;
+  --border-sand: #E5E0D8;
+  --text-charcoal: #1C1C1C;
+  --text-muted: #5A564E;
+  --brand-forest: #1B3022;
+  --accent-clay: #9A6B4C;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.editorial-headline {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth architectural scroll reveal (compositor-only properties) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle link underline animation */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: right;
+}
+
+/* Custom subtle focus rings */
+:focus-visible {
+  outline: 2px solid #1B3022;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .editorial-link::after {
+    transition: none;
+  }
+}
